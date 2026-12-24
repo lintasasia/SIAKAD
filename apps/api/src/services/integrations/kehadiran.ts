@@ -250,9 +250,6 @@ export async function unlockAllScoresInPasti(
   const url = `${cleanBase}/api/v1/scores/unlock-all`;
   const apiKey = (env.KEHADIRAN_API_KEY || env.GDS_API_KEY || "sm_default_api_key_change_me").trim();
 
-  const prevTls = process.env.NODE_TLS_REJECT_UNAUTHORIZED;
-  process.env.NODE_TLS_REJECT_UNAUTHORIZED = "0";
-
   try {
     const res = await fetch(url, {
       method: "POST",
@@ -268,7 +265,6 @@ export async function unlockAllScoresInPasti(
         keterangan,
       }),
     });
-    process.env.NODE_TLS_REJECT_UNAUTHORIZED = prevTls;
     const body = (await res.json().catch(() => ({}))) as any;
     return {
       success: res.ok && body.success === true,
@@ -277,7 +273,6 @@ export async function unlockAllScoresInPasti(
       count_presensi: body.count_presensi,
     };
   } catch (err: any) {
-    process.env.NODE_TLS_REJECT_UNAUTHORIZED = prevTls;
     console.error("Gagal unlock all scores di PASTI:", err);
     return {
       success: false,
